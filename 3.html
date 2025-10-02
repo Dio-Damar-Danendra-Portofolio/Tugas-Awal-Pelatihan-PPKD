@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umur Manusia</title>
+</head>
+<body>
+    <div class="app"></div>
+    <div class="umur"></div>
+    <script>
+        let nama = "Qiana Ashara Kalani";
+        let umur = 3;
+        if(nama){
+            console.log("Iya, ada orangnya");
+            document.querySelector('.app').innerHTML = "Iya, ada nilainya";
+        }else{
+            console.log("Tidak ada orangnya");
+            document.querySelector('.app').innerHTML = "Tidak ada orangnya";
+        }
+
+        if (umur <= 5) {
+            console.log(nama + " adalah balita\n");
+            document.querySelector('.umur').innerHTML = nama + " adalah balita\n";
+        } else if (umur >= 5 && umur <= 11){
+            console.log(nama + " adalah kanak-kanak\n");
+            document.querySelector('.umur').innerHTML = nama + " adalah kanak-kanak\n"; 
+        } else if (umur >= 11 && umur <= 19){
+            console.log(nama + " adalah remaja\n");
+            document.querySelector('.umur').innerHTML = nama + " adalah remaja\n"; 
+        } else{
+            console.log(nama + " adalah dewasa\n");
+            document.querySelector('.umur').innerHTML = nama + " adalah dewasa\n"; 
+        }
+    </script>    
+</body>
+</html>

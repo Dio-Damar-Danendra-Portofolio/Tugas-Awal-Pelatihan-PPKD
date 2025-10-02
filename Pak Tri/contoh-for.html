@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contoh For</title>
+</head>
+<body>
+    <script>
+        // let i = 0;
+        // let index = 0; 
+        
+        // for (index = 0; index < 10; index++) {
+        //     console.log(index);
+        // }
+
+        // let array = ["apel", "jeruk", "mangga", "anggur", "durian", "nanas", "semangka"];
+        // for (i = 0; i < array.length; i++) {
+        //     console.log("Buah ke-" + i + ": " + array[i] + "<br>");
+        //     document.writeln(array[i]);     
+        // }
+
+        // let input;
+
+        // while (input !== "exit") {
+        //     input = prompt("Masukkan sesuatu (ketik exit)");    
+        //     console.log("Anda Mengetikkan: " + input);
+        // }
+        
+        let n = parseInt(5);
+        let faktorial = 1;
+        let jml = 0;
+
+    
+        for (let ind = 1; ind <= n; ind++) {
+            faktorial = faktorial * ind;
+            jml = jml + ind;
+        }
+        document.write("<br>" + faktorial + "<br>"); 
+        document.write(jml);
+    </script>
+</body>
+</html>

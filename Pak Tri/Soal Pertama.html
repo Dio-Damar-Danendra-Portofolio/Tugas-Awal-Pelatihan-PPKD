@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Sekolah</title>
+</head>
+<body>
+    <script>
+        let nama = window.prompt("Siapakah nama Anda?", "");
+        if (nama != "") {
+            let bayar = window.prompt("Apakah Anda sudah membayar uang Sekolah?");
+            if (bayar == "sudah" || bayar == "Sudah") {
+                console.log("Selamat datang " + nama + "! Anda sudah membayar uang sekolah.");
+                console.log("Selamat mengikuti ujian!");
+
+            }
+            else {
+                console.log("Maaf, Anda belum membayar uang sekolah dan belum boleh mengikuti ujian.");
+            }
+        } else {
+            console.log("Anda belum mengisi nama Anda.");
+        }
+    </script>
+</body>
+</html>

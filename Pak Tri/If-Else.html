@@ -1,0 +1,40 @@
+<html>
+    <head><title>Percabangan IF-ELSE</title></head>
+    <body>
+    <script>
+    function tanyabilangan()
+    {
+    var bil = parseFloat(document.tanya_bilangan.bilangan.value);
+    var jenis = " ";
+    if(isNaN(bil))
+    {
+        window.alert("Anda Belum memasukkan Bilangan");
+    }
+    else
+    {
+    if (bil > 0)
+    {
+    jenis = " Adalah bilangan Positif";
+    }
+    else if (bil < 0)
+    {
+    jenis = " Adalah bilangan Negatif";
+    }
+    else
+    {
+    jenis = " Adalah Nol";
+    }
+    alert (bil+" "+jenis);
+    }
+    }
+    </script>
+    <form name ="tanya_bilangan">
+    <h2>Bilangan Negatif, Nol, Atau Positif ???</h2>
+    Masukkan Bilangan :<input type="text" size="11" name="bilangan">
+    <p>
+        <input type="button" value="Tanya" onclick="tanyabilangan()">
+        <input type="reset" value="Ulang"> 
+    </p>
+    </form>
+    </body>
+    </html>

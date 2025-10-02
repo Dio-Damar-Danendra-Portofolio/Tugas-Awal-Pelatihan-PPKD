@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tugas Pak Reza</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        
+        .scroll-btn {
+            background-color: orange;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        
+        .social-icons {
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 24px;
+            text-decoration: none;
+        }
+        
+        .content-section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            background-color: #222;
+        }
+
+        .about-section, .client-details-section {
+            padding: 80px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background-color: black;
+        }
+        
+        .about-text, .client-details-text {
+            flex: 1;
+            max-width: 50%;
+        }
+        
+        .about-text h2 {
+            font-size: 4rem;
+            font-weight: bold;
+        }
+        
+        .about-text p, .client-details p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-top: 10px;
+        }
+
+        /* Image Styling */
+        .about-images {
+            position: relative;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .about-images img {
+            width: 150px;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .about-images img:nth-child(1) {
+            clip-path: circle(50% at 50% 50%);
+        }
+        
+        .about-images img:nth-child(2) {
+            clip-path: polygon(20% 0, 80% 0, 80% 100%, 20% 100%);
+        }
+        
+        .about-images img:nth-child(3) {
+            clip-path: ellipse(40% 50% at 50% 50%);
+        }
+
+        @media (max-width: 992px) {
+            .about-section, .client-details-section, .owner-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about-text, .client-details-text {
+                max-width: 100%;
+            }
+            .about-images, .client-details-image, .owner-image  {
+                margin-top: 20px;
+            }
+        }
+
+        .logo {
+            width: 250px;
+            height: auto;
+            max-width: 100%;
+            padding-top: 10px;
+        }
+
+        .dropdown {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+        }
+
+        .header-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            width: 100%;
+            padding-top: 10px;
+            }
+
+        .philosophy-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 10%;
+            background-color: black;
+        }
+
+        .philosophy-text {
+            flex: 1;
+            color: white;
+            max-width: 50%;
+        }
+
+        .philosophy-text h2 {
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+        .philosophy-text p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-top: 10px;
+        }
+
+        .philosophy-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .philosophy-image img {
+            max-width: 90%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .philosophy-image::before,
+        .philosophy-image::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background-color: white;
+        }
+
+        .philosophy-image::before {
+            left: 30%;
+        }
+
+        .philosophy-image::after {
+            right: 30%;
+        }
+
+    @media (max-width: 992px) {
+        .philosophy-section {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .philosophy-text {
+            max-width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .philosophy-image img {
+            max-width: 70%;
+        }
+
+        .philosophy-image::before,
+        .philosophy-image::after {
+            display: none;
+        }
+
+        .case-study {
+                padding: 80px 10%;
+                text-align: center;
+        }
+
+        .case-study h2 {
+                font-size: 10rem;
+                font-weight: bold;
+        }
+        
+        .case-study img {
+                width: 100%;
+                max-width: 800px;
+                margin-top: 20px;
+        }
+        
+        .clients {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 50px 10%;
+        }
+
+        .client-card {
+            background-color: #222;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .client-card img {
+            min-width: 20%;
+            max-width: 50%;
+            border-radius: 5px;
+        }
+
+        .client-card h3 {
+            margin-top: 10px;
+            font-size: 1.5rem;
+        }
+
+        .client-card a {
+            display: block;
+            margin-top: 10px;
+            color: orange;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .case-study-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 10%;
+            background-color: black;
+            position: relative;
+        }
+
+        .case-study-content {
+            flex: 1;
+            color: white;
+            text-align: left;
+        }
+
+        .case-study-content h2 {
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+        .case-study-btn {
+            background-color: orange;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .case-study-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .case-study-image img {
+            width: 90%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 992px) {
+            .case-study-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .case-study-content {
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .case-study-image img {
+                max-width: 70%;
+            }
+        }
+    }
+    </style>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<body>
+    <div class="position-absolute top-0 w-100 d-flex justify-content-between align-items-center p-3">
+
+        <div class="dropdown position-absolute top-0 end-0 p-3">
+            <button class="btn text-white" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-three-dots-vertical fs-3"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#home">Home</a></li>
+                <li><a class="dropdown-item" href="#about-us">About Us</a></li>
+                <li><a class="dropdown-item" href="#our-philosophy">Philosophy</a></li>
+                <li><a class="dropdown-item" href="#our-clients">Clients</a></li>
+            </ul>
+        </div>
+    
+        <div class="position-absolute top-0 start-50 translate-middle-x text-center">
+            <img src="Bailey Capel/bailey-capel.png" alt="Logo Bailey Capel" class="logo">
+        </div>
+    </div>
+    
+
+    <section class="hero d-flex justify-content-center align-items-center">
+        <h1 data-aos="zoom-in">LET'S CREATE<br>SOMETHING<br>GREAT TOGETHER</h1>
+        <button class="scroll-btn" data-aos="fade-up" data-aos-delay="300" onclick="scrollToContent()">Scroll for More</button>
+        <div class="social-icons pt-6 d-flex" data-aos="fade-up" data-aos-delay="500">
+            <div class="container-fluid d-flex">
+                <div class="row">
+                    <div class="col-md-6 mt-5 d-flex justify-content-center align-items-center">
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="content">
+        <section class="about-section" id="about-us">
+            <div class="about-text" data-aos="zoom-in">
+                <h2>About Us</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
+            <div class="about-images" data-aos="zoom-in">
+                <img src="Foto/About Us.png" alt="Gambar">
+            </div>
+        </section>
+    
+        <!-- Philosophy Section -->
+        <section id="philosophy" class="philosophy-section" id="our-philosophy">
+            <div class="philosophy-text" data-aos="fade-right">
+                <h2>Philosophy</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+            <div class="philosophy-image" data-aos="fade-left">
+                <img src="Foto/Philosophy.png" alt="Philosophy Image">
+            </div>
+        </section>
+
+        <section class="case-study-section flex-wrap" data-aos="fade-left">
+            <div class="case-study-content flex-wrap" data-aos="fade-left">
+                <h2>CASE STUDY</h2>
+                <button class="case-study-btn">Our Clients</button>
+            </div>
+            <div class="case-study-image">
+                <img src="Foto/Case Study.png" alt="Case Study Image">
+            </div>
+        </section>
+    
+        <section class="clients d-flex flex-wrap justify-content-center align-items-center g-10" data-aos="fade-right" id="our-clients">
+            <div class="client-card">
+                <img src="Foto/Clean and Clear.png" alt="Clean & Clear">
+                <h3>Clean & Clear</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <a href="https://www.cleanandclear.co.id/"  class="btn btn-info">See More</a>
+            </div>
+            <div class="client-card">
+                <img src="Foto/Johnson's Baby.png" alt="Johnson's Baby">
+                <h3>Johnson's Baby</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <a href="https://www.johnsonsbaby.co.id/" class="btn btn-info">See More</a>
+            </div>
+            <div class="client-card">
+                <img src="Foto/Honda Prospect Motor.png" alt="Honda Prospect Motor">
+                <h3>Honda Prospect Motor</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <a href="https://www.honda-indonesia.com/" class="btn btn-info">See More</a>
+            </div>
+            <div class="client-card">
+                <img src="Foto/Juho.png" alt="JUHO Hard Seltzer">
+                <h3>JUHO Hard Seltzer</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <a href="https://drinkjuho.com/" class="btn btn-info">See More</a>
+            </div>
+        </section>
+
+        <section class="client-details-section d-flex flex-wrap justify-content-center" id="client-details">
+            <div class="client-details-image g-10">
+                <img src="Foto/Clean and Clear.png" alt="Client">
+            </div>
+            <div class="client-details">
+                <h2>Clean and Clear</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio facilis nesciunt perspiciatis tenetur tempora, dolorem fugiat illo laudantium quaerat? Velit, consequuntur. Atque cum molestiae harum nesciunt aliquam quo odit nemo.
+                </p>
+            </div>
+        </section>
+        <div class="social-icons pt-6 d-flex" data-aos="fade-up" data-aos-delay="500">
+            <div class="owner-image g-10 d-flex flex-wrap justify-content-center">
+                <img src="Bailey Capel/bailey-capel.png" alt="Logo" width="50%" style="min-height: 50%; max-height: fit-content;" height="auto">
+                <div class="dropdown position-relative top-0 end-0 p-3 left-3" style="max-width: 210px; align-self: flex-start;">
+                    <button class="btn text-white" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-three-dots-vertical fs-3"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#home">Home</a></li>
+                        <li><a class="dropdown-item" href="#about-us">About Us</a></li>
+                        <li><a class="dropdown-item" href="#our-philosophy">Philosophy</a></li>
+                        <li><a class="dropdown-item" href="#our-clients">Clients</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <section class="owner-section d-flex flex-wrap justify-content-center" id="client-details">
+            <div class="owner-image">
+                <img src="Foto/Owner.png" alt="Owner">
+            </div>
+         </section>
+         <section id="content" class="owner-section d-flex flex-wrap justify-content-center" id="section">
+            <div class="social-icons pt-6 d-flex" data-aos="fade-up" data-aos-delay="500">
+                    <div class="container-fluid d-flex">
+                        <div class="row justify-content-center align-items-center text-center g-10">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="#"><i class="bi bi-youtube"></i></a>
+                                <a href="#"><i class="bi bi-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="social-icons pt-6 d-flex" data-aos="fade-up" data-aos-delay="500">
+                <div class="owner-image g-10 d-flex flex-wrap justify-content-center">
+                    <img src="Bailey Capel/bailey-capel.png" alt="Logo" width="22%" style="min-height: 50%; max-height: fit-content;" height="auto">
+                    <div class="dropdown position-relative top-0 end-0 p-3 left-3" style="max-width: 210px; align-self: flex-start;">
+                        <button class="btn text-white" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-three-dots-vertical fs-3"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#home">Home</a></li>
+                            <li><a class="dropdown-item" href="#about-us">About Us</a></li>
+                            <li><a class="dropdown-item" href="#our-philosophy">Philosophy</a></li>
+                            <li><a class="dropdown-item" href="#our-clients">Clients</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        <section id="owner-details" class="owner-section d-flex flex-wrap justify-content-center align-items-center">
+            <p data-aos="fade-up">
+                <img src="Foto/Owner_Prita.png" style="min-height: 48%; max-height: 50%;" alt="Owner">
+                <div class="client-details">
+                    <p style="float: inline-end;">Lorem ipsum dolor sit amet consectetur, adipisicing elit.</p>
+                </div>
+            </p>
+        </section>
+        <section id="content" class="owner-section d-flex flex-wrap justify-content-center" id="section">
+            <div class="social-icons pt-6 d-flex" data-aos="fade-up" data-aos-delay="500">
+                    <div class="container-fluid d-flex">
+                        <div class="row justify-content-center align-items-center text-center g-10">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="#"><i class="bi bi-youtube"></i></a>
+                                <a href="#"><i class="bi bi-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="social-icons pt-6 d-flex" data-aos="fade-up" data-aos-delay="500">
+                <div class="owner-image g-10 d-flex flex-wrap justify-content-center">
+                    <img src="Bailey Capel/bailey-capel.png" alt="Logo" width="22%" style="min-height: 50%; max-height: fit-content;" height="auto">
+                    <div class="dropdown position-relative top-0 end-0 p-3 left-3" style="max-width: 210px; align-self: flex-start;">
+                        <button class="btn text-white" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-three-dots-vertical fs-3"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#home">Home</a></li>
+                            <li><a class="dropdown-item" href="#about-us">About Us</a></li>
+                            <li><a class="dropdown-item" href="#our-philosophy">Philosophy</a></li>
+                            <li><a class="dropdown-item" href="#our-clients">Clients</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        <section id="terakhir">
+            <p data-aos="zoom-in">
+                <a href="http://maps.google.com" style="text-decoration: none;">
+                    <img src="Foto/Halaman Terakhir.png" style="max-width: 100%;" alt="Terakhir">
+                </a>
+            </p>
+        </section>
+    </main>
+    <script>
+        AOS.init();
+        function scrollToContent() {
+            document.getElementById('content').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>

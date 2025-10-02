@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contoh innerText</title>
+    <style>
+        .kalimat{
+            font-size: 24pt !important;
+        }
+
+        #kosong{
+            font-size: 28pt !important;
+        }
+    </style>
+</head>
+<body>
+    <h1>Selamat Datang, </h1>
+    <p id="kosong"></p>
+    <p class="kalimat"><b>Restoran Yogyakarta</b></p>
+    <script>
+        let elemen = document.querySelector("h1");
+        elemen.innerText = "Selamat Datang, Dio Damar Danendra!";
+        let kosong = document.getElementById("kosong");
+        kosong.innerText = "Disini tersedia Ayam Geprek, Gudeg, Pecel Lele dan Pecel Ayam";
+        
+        let div = document.createElement("div");
+        let h2 = document.createElement("h2");
+        h2.innerText = "Ini H2";
+        div.appendChild(h2);
+        console.log(div);
+
+        document.getElementsByClassName("kalimat")[0].style.color = "blue";
+
+</script>
+</body>
+</html>

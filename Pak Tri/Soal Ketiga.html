@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Nilai</title>
+</head>
+<body>
+    <script>
+        let nilai = window.prompt("Masukkan Nilai Anda (range 1 - 100)");
+        if (parseInt(nilai) >= 85) {
+            console.log("A");
+        } else if (parseInt(nilai) >= 70 && parseInt(nilai) <= 84) {
+            console.log("B");
+        } else if (parseInt(nilai) >= 50 && parseInt(nilai) <= 69) {
+            console.log("C");
+        } else if (parseInt(nilai) < 50) {
+            console.log("D");
+        } else{
+            console.log("Maaf, Nilai yang Anda Masukkan Tidak Valid");
+        }
+    </script>
+</body>
+</html>

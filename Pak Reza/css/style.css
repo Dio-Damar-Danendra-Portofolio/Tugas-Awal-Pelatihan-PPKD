@@ -1,0 +1,36 @@
+.display-inti .card .card-header p,
+.display-inti .card .card-body p,
+.display-inti .card .card-footer p {
+    margin: 0;
+    font-size: 20px !important;
+    font-weight: bold !important;
+}
+
+.display-inti .card .card-body p {
+    font-weight: bold !important;
+    font-size: 5vw !important;
+}
+
+.display-inti .card .card-body {
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
+}
+
+.display-antrean-tiket .card .card-body p {
+    font-size: 3vw !important;
+    font-weight: bold !important;
+}
+
+.display-antrean-tiket .card .card-footer {
+    font-weight: bold !important;
+}
+
+.jadwal-perjalanan-kereta-api .box-jadwal-perjalanan-kereta-api{
+    background: linear-gradient(180deg, rgb(0, 0, 186),orange) !important;      
+    color: white;
+    padding: 10px !important;
+    margin-bottom: 5px !important;      
+    font-weight: bold !important;
+    font-size: 1vw !important;
+
+}

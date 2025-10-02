@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harga Tiket Masuk Dufan</title>
+</head>
+<body>
+    <script>
+        let usia = window.prompt("Masukkan usia Anda!");
+        const harga_tiket = 100000;
+        if (parseInt(usia) < 10) {
+            console.log("Harga Tiket: " + harga_tiket * (50/100));
+        } else if (parseInt(usia) >= 10 && parseInt(usia) <= 17) {
+            console.log("Harga Tiket: " + harga_tiket * (25/100));
+        } else {
+            console.log("Harga Tiket: " + harga_tiket);
+        }
+    </script>
+</body>
+</html>

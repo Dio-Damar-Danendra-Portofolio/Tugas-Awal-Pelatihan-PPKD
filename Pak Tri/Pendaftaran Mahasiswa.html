@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id-ID">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Mahasiswa Universitas Indonesia Maju</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+
+    <style>
+        header, footer {
+            color: black;   
+            padding: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        main {
+            max-width: 600px;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        form label{
+            display: block;
+            font-weight: bold;
+            font-size: 14pt;
+            padding: 6px 0px 6px 0px;
+        }
+
+        form {
+            padding: 6px 0px 6px 0px;
+        }
+
+        label{
+            display: block;
+            font-weight: bold;
+            font-size: 14pt;
+            padding: 6px 0px 6px 0px;
+        }
+
+    </style>
+
+</head>
+<body bgcolor="lightblue">
+    <header>
+        <h1>Pendaftaran Mahasiswa</h1>
+        <p>Universitas Indonesia Maju</p>
+        <hr style="max-height: 100px; border: 2px solid green;">
+    </header>
+
+    <main>
+        <form onsubmit="return false;" name="formulir">
+            <label for="nim">NIM: </label>
+            <input required type="number" id="nim" name="nim">
+            <br><br>
+
+            <label for="nama_lengkap">Nama Lengkap Mahasiswa: </label>
+            <input required type="text" id="nama_lengkap" name="nama_lengkap">
+            <br><br>
+
+            <label for="jenis_kelamin">Jenis Kelamin: </label>
+            <select required id="jenis_kelamin" name="jenis_kelamin">
+                <option value="">-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select>
+            <br><br>
+
+            <label for="agama">Agama: </label>
+            <select required id="agama" name="agama">
+                <option value="">-- Pilih Agama --</option>
+                <option value="Islam">Islam</option>
+                <option value="Kristen">Kristen</option>
+                <option value="Hindu">Hindu</option>
+                <option value="Konghuchu">Konghuchu</option>
+                <option value="Buddha">Buddha</option>
+            </select>
+            <br><br>
+
+            <label>Status: </label>
+            <input type="radio" name="radio_status" value="Kawin">Kawin
+            <input type="radio" name="radio_status" value="Belum Kawin">Belum Kawin
+            <br><br>
+
+            <label for="jurusan">Jurusan: </label>
+            <select required id="jurusan" name="jurusan">
+                <option value="">-- Pilih Jurusan --</option>
+                <option value="Teknik Sipil">Teknik Sipil</option>
+                <option value="Teknik Kimia">Teknik Kimia</option>
+                <option value="Teknik Informatika">Teknik Informatika</option>
+                <option value="Manajemen">Manajemen</option>
+                <option value="Sistem Informasi">Sistem Informasi</option>
+                <option value="Akuntansi">Akuntansi</option>
+            </select>
+            <br><br>
+
+            <label for="komentar">Komentar: </label>
+            <textarea id="komentar" name="komentar"></textarea>
+            <br><br>
+
+            <div class="tombol">
+                <input type="submit" value="Kirim" onclick="kirim()">
+                <button type="reset">Ulang</button>
+            </div>
+        </form>
+
+        <h2>Data yang Dikirim</h2>
+        <p><strong>NIM:</strong> <span id="hasil_nim"></span></p>
+        <p><strong>Nama Lengkap:</strong> <span id="hasil_nama_lengkap"></span></p>
+        <p><strong>Jenis Kelamin:</strong> <span id="hasil_jenis_kelamin"></span></p>
+        <p><strong>Agama:</strong> <span id="hasil_agama"></span></p>
+        <p><strong>Status:</strong> <span id="hasil_status"></span></p>
+        <p><strong>Jurusan:</strong> <span id="hasil_jurusan"></span></p>
+        <p><strong>Komentar:</strong> <span id="hasil_komentar"></span></p>
+
+        <script>
+            function kirim() {
+                var nim = document.getElementById("nim").value;
+                var nama_lengkap = document.getElementById("nama_lengkap").value;
+                var jenis_kelamin = document.getElementById("jenis_kelamin").value;
+                var agama = document.getElementById("agama").value;
+                var komentar = document.getElementById("komentar").value;
+                
+                // Mengambil nilai radio button yang dipilih
+                var status = document.querySelector("input[name='radio_status']:checked");
+                var hasil_status = status ? status.value : "Tidak dipilih";
+                
+                var jurusan = document.getElementById("jurusan").value;
+                
+                // Menampilkan hasil ke dalam elemen output
+                document.getElementById("hasil_nim").innerText = nim;
+                document.getElementById("hasil_nama_lengkap").innerText = nama_lengkap;
+                document.getElementById("hasil_jenis_kelamin").innerText = jenis_kelamin;
+                document.getElementById("hasil_agama").innerText = agama;
+                document.getElementById("hasil_status").innerText = hasil_status;
+                document.getElementById("hasil_jurusan").innerText = jurusan;
+                document.getElementById("hasil_komentar").innerText = komentar;
+
+            }
+        </script>
+    </main>
+
+    <footer>
+        <p style="font-weight: bold; font-size: 18pt;">&copy; 2025 Universitas Indonesia Maju. All rights reserved.</p>
+    </footer>
+</body>
+</html>

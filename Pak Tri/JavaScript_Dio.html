@@ -1,0 +1,171 @@
+<html lang="id-ID">
+    <head>
+        <title>Memasukkan Bilangan</title>
+        <style>
+            form{
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px; 
+                padding: 10px; 
+                margin: 10px; 
+
+            }
+            form label{
+                display: flex;
+                font-weight: bold !important;
+                font-size: 30pt;
+            }
+
+            form input, form textarea{
+                border-radius: 5px;
+                border: 1px solid #000 !important;
+                padding: 10px;
+                margin: 0px 5px 0px 10px !important;  
+            }
+
+            body{
+                font-family: 'Times New Roman', Times, serif;
+            }
+
+            .button{
+                cursor: pointer;    
+                background-color: aquamarine;
+                padding: 10px;
+                border-radius: 5px;
+                border: 1px solid #000 !important;
+            }
+
+            .judul{
+                font-size: 24px;
+                font-weight: bold;
+                padding: 20px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background-color: aquamarine;
+            }
+
+            .tombol{
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px; 
+                padding: 5px auto; 
+            }
+
+            #hasil{
+                align-items: center;
+                justify-content: center;
+                display: flex;
+                min-height: 100px;
+                padding: auto;
+            }
+
+            footer{
+                background-color: aquamarine;
+                color: black;
+                text-align: center;
+                padding: 10px;
+                font-weight: bold;
+                font-size: 20pt;
+
+            }
+        </style>
+    </head>
+    <body>
+    <p>
+    <script>
+    function jumlah()
+    {
+        var bil1 = parseFloat(document.getElementById("bilangan1").value);
+        if (isNaN (bil1)){
+            bil1=0.0;  
+        }
+        var bil2 = parseFloat(document.getElementById("bilangan2").value);
+        if (isNaN (bil2)){
+            bil2=0.0;
+        }
+        var hasil = bil1 + bil2;
+        document.getElementById("hasil").innerHTML= "Hasil: " + hasil;
+    }
+    
+    function kurang()
+    {
+        var bil1 = parseFloat(document.getElementById("bilangan1").value);
+        if (isNaN (bil1)){
+            bil1=0.0;  
+        }
+        var bil2 = parseFloat(document.getElementById("bilangan2").value);
+        if (isNaN (bil2)){
+            bil2=0.0;
+        }
+        var hasil = bil1 - bil2;
+        document.getElementById("hasil").innerHTML= "Hasil: " + hasil;
+    }
+
+    function kali()
+    {
+        var bil1 = parseFloat(document.getElementById("bilangan1").value);
+        if (isNaN (bil1)){
+            bil1=0.0;  
+        }
+        var bil2 = parseFloat(document.getElementById("bilangan2").value);
+        if (isNaN (bil2)){
+            bil2=0.0;
+        }
+        var hasil = bil1 * bil2;
+        document.getElementById("hasil").innerHTML= "Hasil: " + hasil;
+    }
+
+    function bagi()
+    {
+        var bil1 = parseFloat(document.getElementById("bilangan1").value);
+        if (isNaN (bil1)){
+            bil1=0.0;  
+        }
+        var bil2 = parseFloat(document.getElementById("bilangan2").value);
+        if (isNaN (bil2)){
+            bil2=0.0;
+        }
+        var hasil = bil1 / bil2;
+        document.getElementById("hasil").innerHTML= "Hasil: " + hasil;
+    }
+
+    function ulang()
+    {
+        var bil1 = parseFloat(document.getElementById("bilangan1").value = "");
+        if (isNaN (bil1)){
+            bil1=0.0;  
+        }
+        var bil2 = parseFloat(document.getElementById("bilangan2").value = "");
+        if (isNaN (bil2)){
+            bil2=0.0;
+        }
+        
+        var hasil = bil1 / bil2;
+        document.getElementById("hasil").innerHTML= "Hasil: -";
+    }
+    </script>
+
+    </p>
+    <div class="judul">
+        <h1>Memasukkan Data Lewat <i>Keyboard</i></h1>
+    </div>
+    <form name ="form">
+    <label for="bilangan1">Bilangan Pertama :</label>
+    <input type="text" name="bilangan1" id="bilangan1">
+    <label for="Kedua">Bilangan Kedua :</label>
+    <input type="text" name="bilangan2" id="bilangan2">
+    </form>
+    <div class="tombol">
+        <input type="button" class="button" value="Jumlahkan" onclick="jumlah()">
+        <input type="button" class="button" value="Kurangkan" onclick="kurang()">
+        <input type="button" class="button" value="Kalikan" onclick="kali()">
+        <input type="button" class="button" value="Bagikan" onclick="bagi()">
+        <input type="button" class="button" value="Ulang" onclick="ulang()">
+    </div>
+    <h2 id="hasil">Hasil: -</h2>
+    <footer>Untuk Latihan JavaScript</footer>
+    </body>
+    </html>
